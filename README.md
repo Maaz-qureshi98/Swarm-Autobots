@@ -55,20 +55,21 @@ firmware agent, and the ROS 2 middleware packages.
 
 ## Main results
 
-Hardware (2.4 × 2.4 m arena; trials that held the pattern, and ground-truth
-measurements of the swarm layer on the floor grid):
+Hardware (about 2.4 × 2.4 m arena gridded with 22 × 28 in chart sheets). Only
+the original grid-localization firmware (ASA) ran on the robots; the swarm
+layer below (prediction, election, pattern switching) was evaluated in
+simulation only.
 
-| Case | Original firmware (ASA) | Swarm layer | Largest spacing error | Slot deviation |
-|---|---|---|---|---|
-| 1 Triangle (teleoperated) | 5/5 | 3/3 | 1.3 cm | 2–4 cm |
-| 2 Static Y (60 s hold) | 5/5 | 3/3 | 1.3 cm | 2–4 cm |
-| 3 Dynamic Y with obstacle | 5/5 | 3/3 | 2.3 cm | 4–7 cm |
-| 4 Dynamic Y + fire mission | 5/5 | 3/3 | 2.0 cm | 4–8 cm |
-| 5 Leader failure (Alpha switched off) | n/a | 3/4 | takeover 1.7–1.8 s | |
-| 6 Pattern switch | n/a | 3/3 | switch 1.5–2.0 s | |
+| Case | Task | Evidence |
+|---|---|---|
+| 1 Triangle | Alpha teleoperated from a table | video |
+| 2 Static Y | rotation and obstacle response only | video; geometry measured from the video |
+| 3 Dynamic Y | avoids a hand-held moving obstacle | video |
+| 4 Dynamic Y + fire mission | pump-and-tank payload, approach to a candle flame | video |
 
-Repeated runs agreed within about ±5 cm. The flame sensor triggers up to
-80 cm; the fire was put out in 8.4 s with 55 ml of water.
+Repeat counts and timings were not logged. Case 2 geometry, measured from the
+published video (`access_revision/video_measure/`): rear pair 0.89 m apart
+(0.87–0.92), Alpha–Beta-1 0.44–0.55 m depending on sheet orientation.
 
 ![Hardware cases](sim/figs/fig_cases.png)
 
@@ -108,9 +109,9 @@ sim/                 simulator, swarm algorithms, experiments, figure scripts
   runner.py          batched missions and metrics against ground truth
   experiments.py     main experiments (E1 to E7)
   e9_review.py       component ablation, prediction-bound check
-  e12_calib.py       compass-bias and slip calibration against hardware
+  e12_calib.py       compass-bias and slip sweep (simulation)
   make_sim_videos.py labelled simulation videos
-  make_cases_fig.py  hardware / simulation / measured figure of the four cases
+  make_cases_fig.py  hardware frames and simulation of the four cases
   sensitivity.py     election timeout and speed-filter rate sweeps
   make_figs.py       all result figures + results/stats.json
   make_robot_fig.py  robot photo and sensor layout figure

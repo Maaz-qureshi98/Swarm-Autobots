@@ -34,17 +34,19 @@ leader frame (x forward, y left), in meters, are the center positions used in
 
 | Pattern | Clearances | Slot offsets |
 |---|---|---|
-| Triangle | Hardware: teleoperated, Alpha on a table commanded by hand gestures, the three Betas 30 cm apart on the floor. Simulation: leader 0.5 m ahead of the Beta triangle | (0,0), (-0.5,0), (-1,-0.5), (-1,0.5) |
-| Y | Beta-2/3 60 cm behind Beta-1, 30 cm to each side | (0,0), (-0.5,0), (-1.3,-0.5), (-1.3,0.5) |
+| Triangle | Hardware: teleoperated, Alpha on a table commanded by hand gestures, three Betas on the floor (spacing not measured). Simulation: leader 0.5 m ahead of the Beta triangle | (0,0), (-0.5,0), (-1,-0.5), (-1,0.5) |
+| Y | Hardware (Case 2, measured from video): rear pair 0.89 m apart center to center, Beta-1 0.42–0.54 m ahead of them, Alpha 0.44–0.55 m ahead of Beta-1 | (0,0), (-0.5,0), (-1.3,-0.5), (-1.3,0.5) |
 
 CAD renders are in `media/`. The thermal camera and servo shown in the CAD
 model were never fitted.
 
 ## Results
 
-Ground-truth measurements of the swarm layer on the arena's floor grid: every
-centre spacing within 2.3 cm of nominal, slot deviation 2–4 cm at rest and
-4–8 cm after 2–3 m, leader takeover 1.7–1.8 s after Alpha was switched off,
-and pattern switches in 1.5–2.0 s. Repeated runs agreed within about ±5 cm.
-`sim/figs/fig_cases.png` shows the four cases; `sim/e12_calib.py` compares
-these values with the simulator.
+Only the original grid-localization firmware (ASA) ran on the robots, in four
+cases recorded on video: teleoperated triangle, static Y, dynamic Y around a
+moving obstacle, and dynamic Y with the pump payload approaching a candle
+flame. Repeat counts and timings were not logged. The swarm layer
+(prediction, election, pattern switching) was evaluated in simulation only.
+The Case 2 geometry was measured from the video; see
+`access_revision/video_measure/`. `sim/figs/fig_cases.png` shows the four
+cases next to simulations of the same patterns.

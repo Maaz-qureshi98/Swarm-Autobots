@@ -1,8 +1,10 @@
 # Firmware
 
 The ESP32 firmware handles the sensors, dead reckoning, motor PWM, the pump,
-and the 10 Hz ESP-NOW frames. The swarm layer on the robots follows
-`ros2_ws/src/swarm_autobots/swarm_autobots/agent.py` line by line.
+and the 10 Hz ESP-NOW frames. The swarm layer in this firmware follows
+`ros2_ws/src/swarm_autobots/swarm_autobots/agent.py` line by line. It builds
+for the ESP32 but has not been run in closed loop on the robots; the recorded
+hardware cases used the original grid-localization firmware (ASA).
 
 ## ESP-NOW frames
 

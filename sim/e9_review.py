@@ -78,8 +78,8 @@ print("E10", {n: e10[n + "_slope"] for n in err},
 OUT["e10_prop1"] = e10
 
 # ---------------------------------------------------------------- E11: hardware-scale comparison
-# Ground-truth slot error and centre-spacing deviation when the leader has driven 2-3 m,
-# the path length of the hardware runs (no unmapped obstacles, p = 0.2).
+# Ground-truth slot error and centre-spacing deviation (simulation) when the leader has driven 2-3 m,
+# a short arena-scale path (no unmapped obstacles, p = 0.2).
 pairs = [(0, 1), (1, 2), (1, 3), (2, 3)]
 e11 = {}
 for form in ["triangle", "Y"]:

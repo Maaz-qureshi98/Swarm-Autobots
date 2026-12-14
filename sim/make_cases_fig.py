@@ -1,6 +1,7 @@
-"""Hardware/simulation/measurement figure for the four cases -> figs/fig_cases.pdf
-Row 1: labelled frames of the hardware runs (original ASA video). Row 2: swarm-layer simulation of
-the same pattern. Row 3: ground-truth spacing deviations of the swarm-layer runs, measured on the floor grid.
+"""Four-case figure -> figs/fig_cases.{pdf,png} and ../access_revision/figs/fig_cases.pdf
+Row 1: labelled frames of the hardware runs (ASA controller, the only controller run on the robots).
+Row 2: swarm-layer simulation of the same pattern. Spacing labels from the video captions are omitted;
+measured Case 2 geometry is in ../access_revision/video_measure/.
 Style follows make_figs.py / make_robot_fig.py (serif, robot colours, plain labels with leader lines)."""
 import numpy as np
 import matplotlib
@@ -53,9 +54,9 @@ def frame(ax):
         s_.set_visible(True); s_.set_linewidth(0.5); s_.set_color("#333333")
 
 
-fig = plt.figure(figsize=(7.0, 3.45))
-gs = fig.add_gridspec(3, 4, left=0.085, right=0.997, top=0.94, bottom=0.075, hspace=0.14, wspace=0.05,
-                      height_ratios=[1.0, 0.95, 0.72])
+fig = plt.figure(figsize=(7.0, 2.75))
+gs = fig.add_gridspec(2, 4, left=0.03, right=0.997, top=0.925, bottom=0.01, hspace=0.12, wspace=0.05,
+                      height_ratios=[1.0, 0.95])
 titles = ["(a) Case 1: teleoperated triangle", "(b) Case 2: static Y", "(c) Case 3: dynamic Y, obstacle",
           "(d) Case 4: dynamic Y, fire"]
 
@@ -65,27 +66,21 @@ ax = fig.add_subplot(gs[0, 0]); im, P = load("hw_case1_v2.jpg", (30, 60, 960, 64
 label(ax, P, 820, 150, "Alpha (on table)", -400, -40, ROB[0])
 label(ax, P, 140, 280, "Beta", 0, -80, GREY); label(ax, P, 460, 265, "Beta", 40, -80, GREY)
 label(ax, P, 250, 520, "Beta", -135, 35, GREY)
-dim(ax, P, (205, 300), (395, 285), "30 cm", (0, 80)); dim(ax, P, (165, 350), (280, 500), "30 cm", (-150, 25))
-dim(ax, P, (440, 340), (340, 490), "30 cm", (150, 25))
 H.append(ax)
 ax = fig.add_subplot(gs[0, 1]); im, P = load("hw_case2_v2.jpg", (20, 40, 960, 645)); ax.imshow(im)
 label(ax, P, 390, 145, "Alpha", 191, -14, ROB[0]); label(ax, P, 450, 300, "Beta-1", 200, -20, ROB[1])
 label(ax, P, 160, 520, "Beta", 183, 85, GREY); label(ax, P, 790, 500, "Beta", 80, -120, GREY)
-dim(ax, P, (395, 190), (420, 240), "30 cm", (-275, 10)); dim(ax, P, (360, 345), (210, 470), "60 cm", (-148, -95))
-dim(ax, P, (480, 345), (740, 450), "60 cm", (-115, 95))
 H.append(ax)
 ax = fig.add_subplot(gs[0, 2]); im, P = load("hw_case3_v2.jpg", (20, 40, 960, 645)); ax.imshow(im)
 label(ax, P, 320, 220, "Alpha", 60, -140, ROB[0]); label(ax, P, 660, 280, "Beta-1", -130, 165, ROB[1])
 label(ax, P, 860, 190, "Beta", 0, -120, GREY); label(ax, P, 790, 500, "Beta", -190, 70, GREY)
 label(ax, P, 140, 250, "obstacle", 10, 200, "black")
-dim(ax, P, (400, 240), (570, 270), "30 cm", (32, -112))
 H.append(ax)
 ax = fig.add_subplot(gs[0, 3]); im, P = load("hw_case4_v2.jpg", (110, 10, 1000, 566)); ax.imshow(im)
 label(ax, P, 500, 255, "Alpha", -206, -58, ROB[0])
 label(ax, P, 565, 135, "Beta", -172, -9, GREY); label(ax, P, 660, 215, "Beta", 20, 110, GREY)
 label(ax, P, 865, 215, "Beta", 0, 110, GREY)
 label(ax, P, 255, 400, "flame", -60, 100, "black")
-dim(ax, P, (440, 300), (300, 395), "0–80 cm", (-155, -80))
 H.append(ax)
 for a, t in zip(H, titles):
     frame(a); a.set_title(t)
@@ -134,42 +129,13 @@ snapshot(fig.add_subplot(gs[1, 1]), "Y", 42, 0, "start", "Y after settling")
 snapshot(fig.add_subplot(gs[1, 2]), "Y", 43, 2, "obstacle", "unmapped obstacle")
 snapshot(fig.add_subplot(gs[1, 3]), "Y", 44, 0, 20.0, "Y, $p$ = 0.2")
 
-# ---------------- row 3: ground-truth spacing deviation on the floor grid (swarm layer) [cm]
-NOM = {"tri": [0.5, np.hypot(.5, .5), np.hypot(.5, .5), 1.0], "Y": [0.5, np.hypot(.8, .5), np.hypot(.8, .5), 1.0]}
-LAB = ["A–B1", "B1–B2", "B1–B3", "B2–B3"]
-meas = [
-    ("tri", {"end": [np.nan, 0.72, 0.70, 0.99]}, "slot dev. 2–4 cm (to Beta-1)"),
-    ("Y", {"0 s": [0.50, 0.94, 0.94, 1.00], "30 s": [0.51, 0.95, 0.93, 0.99], "60 s": [0.50, 0.95, 0.94, 1.01]}, "slot dev. 2–4 cm"),
-    ("Y", {"end": [0.52, 0.96, 0.92, 0.98]}, "slot dev. 4–7 cm after 2–3 m"),
-    ("Y", {"end": [0.52, 0.96, 0.95, 1.02]}, "slot dev. 4–8 cm"),
-]
-GC = {"end": ROB[1], "0 s": "#a9c1d6", "30 s": "#6b97bd", "60 s": ROB[1]}
-for j, (f, groups, note) in enumerate(meas):
-    ax = fig.add_subplot(gs[2, j])
-    n = len(groups); w = 0.8 / n
-    for g, (name, d) in enumerate(groups.items()):
-        dev = 100 * (np.array(d) - np.array(NOM[f]))
-        x = np.arange(4) + (g - (n - 1) / 2) * w
-        ax.bar(x, dev, w * 0.9, color=GC[name], label=name if n > 1 else None, lw=0)
-    ax.axhline(0, color="black", lw=0.5)
-    ax.set_ylim(-3, 3.2); ax.set_xlim(-0.6, 3.6); ax.set_xticks(range(4)); ax.set_xticklabels(LAB)
-    ax.set_yticks([-2, 0, 2]); ax.grid(axis="y", lw=0.3, color="#cccccc")
-    ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
-    if j == 0:
-        ax.set_ylabel("Spacing dev. [cm]")
-        ax.text(0, -0.3, "Alpha on\ntable", ha="center", va="top", fontsize=8.2, color=GREY)
-    else:
-        ax.set_yticklabels([])
-    if n > 1:
-        ax.legend(ncol=3, loc="lower left", frameon=False, handlelength=0.9, columnspacing=0.7, borderaxespad=0.1)
-    ax.text(0.99, 0.99, note, transform=ax.transAxes, ha="right", va="top", fontsize=8.8)
-
 # ---------------- vertical row labels
-for r, lab in enumerate(["Hardware", "Simulation", "Measured"]):
+for r, lab in enumerate(["Hardware (ASA)", "Simulation"]):
     bb = gs[r, 0].get_position(fig)
     fig.patches.append(Rectangle((0.001, bb.y0), 0.017, bb.height, transform=fig.transFigure, fc="#e6e6e6", ec="none"))
     fig.text(0.0095, bb.y0 + bb.height / 2, lab, rotation=90, ha="center", va="center", fontsize=8.8)
 
 fig.savefig("figs/fig_cases.pdf", dpi=300)
 fig.savefig("figs/fig_cases.png", dpi=250)
+fig.savefig("../access_revision/figs/fig_cases.pdf", dpi=300)
 print("ok")

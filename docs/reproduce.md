@@ -27,8 +27,8 @@ make test          # agent and ROS graph tests
 | `stats_tests.py` | `stats_tests.json` | Wilcoxon tests, success-threshold check |
 | `mismatch.py` | `e8_mismatch.json` | model-mismatch table |
 | `mismatch_compass.py` | `e8b_compass.json` | compass-bias sweep |
-| `e9_review.py` | `e9_review.json` | component ablation, prediction-bound check, hardware-scale runs |
-| `e12_calib.py` | `e12_calib.json` | idealized prediction-bound check, compass/slip calibration |
+| `e9_review.py` | `e9_review.json` | component ablation, prediction-bound check, arena-scale runs |
+| `e12_calib.py` | `e12_calib.json` | idealized prediction-bound check, compass/slip sweep |
 | `e13_footprint.py` | `e13_footprint.json` | contact studies with the 0.142 m circumscribed footprint (`fig_safety`, ablation table, lambda sweep, Table I contact check) |
 
 Every condition uses 100 missions (40 for scalability) with common random
@@ -41,6 +41,6 @@ numbers across methods, so the tests are paired by mission.
 | `make_figs.py` | `fig_loss`, `fig_safety`, `fig_election`, `fig_traj`, `fig_drift` |
 | `make_robot_fig.py` | `fig_robot` (robot, sensor layout, wiring) |
 | `make_teaser.py` | `fig_teaser` (robots and leader recovery) |
-| `make_cases_fig.py` | `fig_cases` (hardware, simulation, and ground truth for the four cases) |
+| `make_cases_fig.py` | `fig_cases` (hardware frames and simulation of the four cases) |
 | `make_sim_videos.py` | labelled simulation videos (obstacles, leader failure, pattern switch) |
 

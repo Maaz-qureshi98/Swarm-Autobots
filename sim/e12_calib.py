@@ -1,5 +1,6 @@
 """E10b: Proposition 1 under its own assumptions (no slip, no compass error).
-E12: which compass-bias / slip levels reproduce the ground-truth hardware errors at 2-3 m.
+E12: slot and spacing errors at 2-3 m of path for a grid of compass-bias / slip levels
+(simulation only; no hardware ground truth exists for the analyzed controller).
 Results -> results/e12_calib.json"""
 import json
 import numpy as np
