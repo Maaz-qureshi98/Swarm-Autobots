@@ -1,0 +1,385 @@
+{
+ "frozen": {
+  "apf": {
+   "method": "pred_apf_recovery",
+   "apf_k": 0.15,
+   "apf_r0": 0.25
+  },
+  "filter": {
+   "method": "lpsi_pred",
+   "lam": 0.1,
+   "r_safe": 0.1,
+   "plane": false
+  }
+ },
+ "primary": {
+  "held": {
+   "diff": 22.833333333333332,
+   "ci": [
+    20.083333333333332,
+    25.416666666666668
+   ],
+   "p": 0.0
+  },
+  "free": {
+   "diff": 2.5,
+   "ci": [
+    0.9166666666666666,
+    4.083333333333333
+   ],
+   "p": 0.001
+  }
+ },
+ "table": {
+  "apf_tuned": {
+   "triangle_1": {
+    "held": 84.0,
+    "free": 98.0,
+    "reach": 99.5,
+    "contact_time": 0.057999999999999996,
+    "goal_time": 30.850000000000303,
+    "rmse_gt": 0.22018658344031206
+   },
+   "triangle_2": {
+    "held": 85.5,
+    "free": 98.0,
+    "reach": 98.0,
+    "contact_time": 0.14250000000000002,
+    "goal_time": 37.699999999999996,
+    "rmse_gt": 0.28142435390242954
+   },
+   "triangle_3": {
+    "held": 80.5,
+    "free": 93.5,
+    "reach": 96.0,
+    "contact_time": 2.0365,
+    "goal_time": 41.69999999999977,
+    "rmse_gt": 0.30695244467753424
+   },
+   "Y_1": {
+    "held": 85.0,
+    "free": 98.5,
+    "reach": 99.0,
+    "contact_time": 0.0015000000000000002,
+    "goal_time": 32.50000000000029,
+    "rmse_gt": 0.23510585321316438
+   },
+   "Y_2": {
+    "held": 81.0,
+    "free": 98.0,
+    "reach": 96.5,
+    "contact_time": 0.9067500000000002,
+    "goal_time": 38.49999999999995,
+    "rmse_gt": 0.2903400111588933
+   },
+   "Y_3": {
+    "held": 75.0,
+    "free": 93.5,
+    "reach": 96.0,
+    "contact_time": 1.45375,
+    "goal_time": 43.09999999999969,
+    "rmse_gt": 0.3175888882077321
+   },
+   "mean": {
+    "held": 81.83333333333333,
+    "free": 96.58333333333333,
+    "reach": 97.5,
+    "contact_time": 0.7665000000000001,
+    "goal_time": 37.39166666666666,
+    "rmse_gt": 0.27526635576667763
+   }
+  },
+  "filter_tuned": {
+   "triangle_1": {
+    "held": 68.5,
+    "free": 97.5,
+    "reach": 93.0,
+    "contact_time": 1.1327500000000001,
+    "goal_time": 30.775000000000304,
+    "rmse_gt": 0.2403098983946892
+   },
+   "triangle_2": {
+    "held": 61.5,
+    "free": 94.5,
+    "reach": 80.5,
+    "contact_time": 1.5847500000000003,
+    "goal_time": 33.95000000000021,
+    "rmse_gt": 0.29291425609937566
+   },
+   "triangle_3": {
+    "held": 48.5,
+    "free": 89.5,
+    "reach": 74.5,
+    "contact_time": 3.7000000000000006,
+    "goal_time": 39.49999999999989,
+    "rmse_gt": 0.4219685493743471
+   },
+   "Y_1": {
+    "held": 72.5,
+    "free": 97.5,
+    "reach": 92.5,
+    "contact_time": 0.5310000000000001,
+    "goal_time": 31.850000000000318,
+    "rmse_gt": 0.2385789165493013
+   },
+   "Y_2": {
+    "held": 58.5,
+    "free": 94.5,
+    "reach": 82.0,
+    "contact_time": 2.35675,
+    "goal_time": 35.8500000000001,
+    "rmse_gt": 0.32295621207220715
+   },
+   "Y_3": {
+    "held": 44.5,
+    "free": 91.0,
+    "reach": 74.5,
+    "contact_time": 3.7245000000000004,
+    "goal_time": 44.049999999999635,
+    "rmse_gt": 0.44694342535454734
+   },
+   "mean": {
+    "held": 59.0,
+    "free": 94.08333333333333,
+    "reach": 82.83333333333333,
+    "contact_time": 2.171625,
+    "goal_time": 35.99583333333341,
+    "rmse_gt": 0.32727854297407794
+   }
+  }
+ },
+ "tuning": {
+  "apf": [
+   [
+    {
+     "method": "pred_apf_recovery",
+     "apf_k": 0.02,
+     "apf_r0": 0.25
+    },
+    6.0,
+    8.0
+   ],
+   [
+    {
+     "method": "pred_apf_recovery",
+     "apf_k": 0.02,
+     "apf_r0": 0.35
+    },
+    6.7,
+    8.7
+   ],
+   [
+    {
+     "method": "pred_apf_recovery",
+     "apf_k": 0.04,
+     "apf_r0": 0.25
+    },
+    10.0,
+    35.2
+   ],
+   [
+    {
+     "method": "pred_apf_recovery",
+     "apf_k": 0.04,
+     "apf_r0": 0.35
+    },
+    9.7,
+    31.2
+   ],
+   [
+    {
+     "method": "pred_apf_recovery",
+     "apf_k": 0.06,
+     "apf_r0": 0.25
+    },
+    15.8,
+    19.0
+   ],
+   [
+    {
+     "method": "pred_apf_recovery",
+     "apf_k": 0.06,
+     "apf_r0": 0.35
+    },
+    39.5,
+    45.0
+   ],
+   [
+    {
+     "method": "pred_apf_recovery",
+     "apf_k": 0.1,
+     "apf_r0": 0.25
+    },
+    63.5,
+    72.0
+   ],
+   [
+    {
+     "method": "pred_apf_recovery",
+     "apf_k": 0.1,
+     "apf_r0": 0.35
+    },
+    76.0,
+    90.7
+   ],
+   [
+    {
+     "method": "pred_apf_recovery",
+     "apf_k": 0.15,
+     "apf_r0": 0.25
+    },
+    85.3,
+    98.2
+   ],
+   [
+    {
+     "method": "pred_apf_recovery",
+     "apf_k": 0.15,
+     "apf_r0": 0.35
+    },
+    75.8,
+    93.2
+   ],
+   [
+    {
+     "method": "pred_apf_recovery",
+     "apf_k": 0.2,
+     "apf_r0": 0.25
+    },
+    81.0,
+    97.2
+   ],
+   [
+    {
+     "method": "pred_apf_recovery",
+     "apf_k": 0.2,
+     "apf_r0": 0.35
+    },
+    73.3,
+    95.0
+   ]
+  ],
+  "filter": [
+   [
+    {
+     "method": "lpsi_pred",
+     "lam": 0.1,
+     "r_safe": 0.1,
+     "plane": false
+    },
+    53.7,
+    92.5
+   ],
+   [
+    {
+     "method": "lpsi_pred",
+     "lam": 0.1,
+     "r_safe": 0.1,
+     "plane": true
+    },
+    51.3,
+    94.8
+   ],
+   [
+    {
+     "method": "lpsi_pred",
+     "lam": 0.1,
+     "r_safe": 0.15,
+     "plane": false
+    },
+    48.7,
+    97.3
+   ],
+   [
+    {
+     "method": "lpsi_pred",
+     "lam": 0.1,
+     "r_safe": 0.15,
+     "plane": true
+    },
+    48.8,
+    98.3
+   ],
+   [
+    {
+     "method": "lpsi_pred",
+     "lam": 0.25,
+     "r_safe": 0.1,
+     "plane": false
+    },
+    50.5,
+    85.2
+   ],
+   [
+    {
+     "method": "lpsi_pred",
+     "lam": 0.25,
+     "r_safe": 0.1,
+     "plane": true
+    },
+    51.2,
+    91.5
+   ],
+   [
+    {
+     "method": "lpsi_pred",
+     "lam": 0.25,
+     "r_safe": 0.15,
+     "plane": false
+    },
+    48.2,
+    97.2
+   ],
+   [
+    {
+     "method": "lpsi_pred",
+     "lam": 0.25,
+     "r_safe": 0.15,
+     "plane": true
+    },
+    48.3,
+    99.2
+   ],
+   [
+    {
+     "method": "lpsi_pred",
+     "lam": 0.5,
+     "r_safe": 0.1,
+     "plane": false
+    },
+    47.3,
+    79.2
+   ],
+   [
+    {
+     "method": "lpsi_pred",
+     "lam": 0.5,
+     "r_safe": 0.1,
+     "plane": true
+    },
+    48.5,
+    84.7
+   ],
+   [
+    {
+     "method": "lpsi_pred",
+     "lam": 0.5,
+     "r_safe": 0.15,
+     "plane": false
+    },
+    49.3,
+    97.7
+   ],
+   [
+    {
+     "method": "lpsi_pred",
+     "lam": 0.5,
+     "r_safe": 0.15,
+     "plane": true
+    },
+    48.3,
+    97.2
+   ]
+  ]
+ }
+}

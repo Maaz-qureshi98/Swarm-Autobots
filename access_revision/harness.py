@@ -12,12 +12,19 @@ import runner    # noqa: E402
 
 DEG = math.pi / 180
 TWIST_MODE = {"mode": "realized"}
+ARENA = {"W": None}   # E3: optional arena width override (route length)
 
 
 class PatchedSim(core.SwarmSim):
     """Adds the 'commanded' twist mode: the leader packet carries the leader's last
     commanded twist (the command passed to physics on the previous step, after clipping),
     as in the firmware SwarmAgent, instead of the motor-lagged realized twist."""
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        if ARENA["W"] is not None:          # E3 route-length factor; default None leaves E0-E2 unchanged
+            self.W = ARENA["W"]
+            self.reset_all()
 
     def physics(self, cmd):
         c = self.c
@@ -71,7 +78,8 @@ def instrumented_control_step(sim, method):
 
 
 NOMINAL = {k: getattr(core.Cfg, k) for k in
-           ["R", "compass_bias_std", "slip_v", "cbf_lam", "r_safe_us", "r_safe_ir", "cbf_plane"]}
+           ["R", "compass_bias_std", "slip_v", "cbf_lam", "r_safe_us", "r_safe_ir", "cbf_plane",
+            "v_cruise", "comm_every"]}
 runner.SwarmSim = PatchedSim
 runner.control_step = instrumented_control_step
 core.METHODS["pred_apf_recovery"] = dict(base="lpsi", pred=True, cbf=False, apf=True,
@@ -95,6 +103,11 @@ def run_condition(job):
     if job.get("r_safe") is not None:
         c.r_safe_us = c.r_safe_ir = job["r_safe"]
     c.cbf_plane = bool(job.get("plane", False))
+    if job.get("v_cruise") is not None:
+        c.v_cruise = job["v_cruise"]
+    if job.get("comm_every") is not None:
+        c.comm_every = job["comm_every"]
+    ARENA["W"] = job.get("arena_W")
     core.apf_correction.__defaults__ = (None, job.get("apf_k", 0.03), job.get("apf_r0", 0.35))
     scale = job.get("scale", 0.5)
     core.formation.__defaults__ = (scale,)
@@ -123,7 +136,8 @@ def run_condition(job):
 
 def job_name(job):
     keys = ["tag", "method", "form", "twist", "seed", "E", "p_loss", "burst", "n_unknown", "radius",
-            "bias_deg", "slip_lo", "n_obs", "scale", "lam", "r_safe", "plane", "apf_k", "apf_r0"]
+            "bias_deg", "slip_lo", "n_obs", "scale", "lam", "r_safe", "plane", "apf_k", "apf_r0",
+            "v_cruise", "comm_every", "arena_W"]
     return "_".join(str(job.get(k)) for k in keys).replace(" ", "") + ".json"
 
 
