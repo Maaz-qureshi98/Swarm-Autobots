@@ -1,0 +1,29 @@
+% Formation geometry (triangle and Y). Build: tectonic fig_geometry.tex
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{newtxtext,newtxmath}\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{24292E}\definecolor{lead}{HTML}{A23B3B}\definecolor{fol}{HTML}{3D6E9E}
+\tikzset{robot/.style={draw=ink, fill=#1!15, minimum size=0.40cm, inner sep=0pt, font=\scriptsize},
+ dim/.style={{Latex[length=1.4mm]}-{Latex[length=1.4mm]}, gray, thin}}
+\newcommand{\form}[4]{% #1 xshift, #2 title, #3 x of rear pair, #4 qbar label
+ \begin{scope}[xshift=#1cm, scale=1.55]
+ \draw[gray!50, thin] (-0.2,0)--(-#3-0.25,0);
+ \draw[-{Latex[length=2mm]}, lead, thick] (0.22,0)--(0.55,0) node[right, font=\scriptsize]{$x$ (travel)};
+ \draw[-{Latex[length=2mm]}, gray] (0,0.22)--(0,0.55) node[above, font=\scriptsize]{$y$};
+ \node[robot=lead] (A) at (0,0) {A};
+ \node[robot=fol] (B1) at (-0.5,0) {B1};
+ \node[robot=fol] (B2) at (-#3,-0.5) {B2};
+ \node[robot=fol] (B3) at (-#3,0.5) {B3};
+ \draw[dim] ($(A.south)+(0,-0.12)$) -- node[below, font=\scriptsize]{0.5\,m} ($(B1.south)+(0,-0.12)$);
+ \draw[dim] (-#3-0.32,-0.5) -- node[left, font=\scriptsize]{1.0\,m} (-#3-0.32,0.5);
+ \draw[dim] (-#3,-0.78) -- node[below, font=\scriptsize]{#3\,m} (0,-0.78);
+ \draw[gray, densely dotted] (0,-0.2)--(0,-0.82); \draw[gray, densely dotted] (-#3,-0.7)--(-#3,-0.82);
+ \node[font=\footnotesize, anchor=south] at (-#3/2,0.72) {#2};
+ \node[font=\scriptsize, anchor=north] at (-#3/2,-1.02) {#4};
+ \end{scope}}
+\begin{document}
+\begin{tikzpicture}
+\form{0}{(a) Triangle}{1}{$\bar q=0.912$\,m}
+\form{5.9}{(b) Y}{1.3}{$\bar q=1.095$\,m}
+\end{tikzpicture}
+\end{document}

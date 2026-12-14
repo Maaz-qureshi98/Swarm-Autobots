@@ -1,0 +1,20 @@
+% Role state machine. Build: tectonic fig_states.tex
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{newtxtext,newtxmath}\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,automata}
+\definecolor{ink}{HTML}{24292E}
+\tikzset{st/.style={draw=ink, rounded corners=3pt, fill=gray!12, minimum width=1.75cm, minimum height=0.62cm, font=\footnotesize, align=center},
+ ed/.style={-{Latex[length=1.6mm]}, ink, thin}, lab/.style={font=\scriptsize, align=center}}
+\begin{document}
+\begin{tikzpicture}[node distance=0.9cm and 2.4cm]
+\node[st] (F) {Follower};
+\node[st, right=of F] (C) {Candidate\\[-1pt]\scriptsize backoff $0.2b_i$\,s};
+\node[st, right=of C] (L) {Leader};
+\draw[ed] (F) -- node[lab, below, yshift=-1pt]{no heartbeat\\for 1.5\,s} (C);
+\draw[ed] (C) -- node[lab, below, yshift=-1pt]{backoff expires\\silently} (L);
+\draw[ed] ([xshift=-3mm]C.north) to[bend right=30] node[lab, above]{heartbeat} ([xshift=3mm]F.north);
+\draw[ed] (L.south) to[bend left=32] node[lab, below]{heartbeat from lower rank (yield)} (F.south);
+\draw[ed] ([xshift=-4mm]F.north) to[out=90, in=90, looseness=1.6] node[lab, above]{predict leader,\\track slot} ([xshift=4mm]F.north);
+\draw[ed] ([xshift=-4mm]L.north) to[out=90, in=90, looseness=1.6] node[lab, above]{pursue path,\\broadcast 10\,Hz} ([xshift=4mm]L.north);
+\end{tikzpicture}
+\end{document}

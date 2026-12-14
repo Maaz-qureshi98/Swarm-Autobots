@@ -1,0 +1,48 @@
+% Prediction regime map (E0/E2). Build: tectonic fig_regime.tex
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{plotmarks}
+\definecolor{c0}{HTML}{9AA5B1}\definecolor{c2}{HTML}{5A6B7B}\definecolor{c4}{HTML}{C9822B}\definecolor{c6}{HTML}{A23B3B}
+\definecolor{s2c}{HTML}{3D6E9E}\definecolor{s3c}{HTML}{5E8C4A}
+\pgfplotsset{every axis/.style={font=\footnotesize, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.85, text opacity=1},
+  axis line style={gray!70}, tick style={gray!70}, major grid style={gray!20}}}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[name=a, width=6.3cm, height=4.9cm, xmin=-0.3, xmax=5.3, ymin=-4, ymax=46,
+  xtick={0,...,5}, xticklabels={0,0.25,0.5,1,2,4}, xlabel={Heading-bias spread $\sigma_b$ [deg]},
+  ylabel={CT gain in ground-truth RMSE [\%]}, ymajorgrids, legend pos=north east, legend cell align=left,
+  title={\footnotesize (a) Gain vs.\ heading bias and loss}]
+\addplot[c6, thick, mark=*, mark size=1.3pt, error bars/.cd, y dir=both, y explicit] table[x=idx, y=gain, y error plus=hi, y error minus=lo]{data/s1_p6.dat};
+\addlegendentry{$p=0.6$}
+\addplot[c4, thick, mark=square*, mark size=1.2pt, error bars/.cd, y dir=both, y explicit] table[x=idx, y=gain, y error plus=hi, y error minus=lo]{data/s1_p4.dat};
+\addlegendentry{$p=0.4$}
+\addplot[c2, thick, mark=triangle*, mark size=1.5pt, error bars/.cd, y dir=both, y explicit] table[x=idx, y=gain, y error plus=hi, y error minus=lo]{data/s1_p2.dat};
+\addlegendentry{$p=0.2$}
+\addplot[c0, thick, mark=diamond*, mark size=1.5pt, error bars/.cd, y dir=both, y explicit] table[x=idx, y=gain, y error plus=hi, y error minus=lo]{data/s1_p0.dat};
+\addlegendentry{$p=0$}
+\addplot[c6, densely dashed, mark=o, mark size=1.3pt] table[x=idx, y=gain]{data/ca_commanded.dat};
+\addlegendentry{CA, $p=0.6$}
+\end{axis}
+\begin{axis}[at={(a.east)}, anchor=west, xshift=1.1cm, width=6.3cm, height=4.9cm, xmode=log, xmin=0.012, xmax=12,
+  ymin=-4, ymax=46, ymajorgrids, xlabel={Predicted ratio $\rho$ (staleness / heading error)},
+  yticklabels={}, legend pos=north west, legend cell align=left,
+  title={\footnotesize (b) Gain vs.\ $\rho$, all 38 finite-$\rho$ cells}]
+\fill[gray!10] (axis cs:0.012,-4) rectangle (axis cs:0.3,46);
+\fill[gray!10] (axis cs:1,-4) rectangle (axis cs:12,46);
+\node[font=\scriptsize, gray!70!black, anchor=south] at (axis cs:0.06,14) {$\rho<0.3$};
+\node[font=\scriptsize, gray!70!black, anchor=south] at (axis cs:3.4,40) {$\rho>1$};
+\addplot[only marks, c6, mark=*, mark size=1.3pt, error bars/.cd, y dir=both, y explicit, error bar style={c6!60}] table[x=rho, y=gain, y error plus=hi, y error minus=lo]{data/rho_s1.dat};
+\addlegendentry{bias $\times$ loss}
+\addplot[only marks, s2c, mark=square*, mark size=1.2pt, error bars/.cd, y dir=both, y explicit, error bar style={s2c!60}] table[x=rho, y=gain, y error plus=hi, y error minus=lo]{data/rho_s2.dat};
+\addlegendentry{burst $\times$ loss}
+\addplot[only marks, s3c, mark=triangle*, mark size=1.6pt, error bars/.cd, y dir=both, y explicit, error bar style={s3c!60}] table[x=rho, y=gain, y error plus=hi, y error minus=lo]{data/rho_s3.dat};
+\addlegendentry{formation extent}
+\node[font=\scriptsize, anchor=west, s3c!70!black] at (axis cs:3.15,7.8) {half size};
+\node[font=\scriptsize, anchor=north, s2c!70!black, align=center] at (axis cs:7.0,15.5) {$L{=}12$};
+\end{axis}
+\end{tikzpicture}
+\end{document}
