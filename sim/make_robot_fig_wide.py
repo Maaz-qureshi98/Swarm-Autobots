@@ -136,5 +136,5 @@ ax.plot([0.04, 0.13], [0.13, 0.13], color=BL, lw=0.6, ls="--"); ax.text(0.16, 0.
 
 OUT = "../access_revision/figs/fig_robot_wide"
 fig.savefig(OUT + ".pdf", dpi=600)
-fig.savefig("/private/tmp/claude-502/s/987280375520/scratchpad/fig_robot_wide.png", dpi=200)
+fig.savefig(OUT + ".png", dpi=200)
 print("ok")

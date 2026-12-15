@@ -448,6 +448,10 @@ class SwarmSim:
         # channel state transitions (per receiver)
         p = np.clip(self.p, 0, 0.95)[:, None]
         q = 1.0 / self.burst[:, None]
+        # P(G->B) = p/((1-p)L) is a valid probability only for p <= L/(L+1).
+        # Beyond that it exceeds 1 and acts as 1 (u < s always), giving realized
+        # loss L/(L+1); e.g. L=1, p=0.6 alternates G,B,G,B with loss 0.5.
+        # Left unclipped so archived results reproduce exactly (see paper, Sec. VI-A).
         s = np.where(p > 0, p * q / np.maximum(1 - p, 1e-6), 0.0)
         u = rng.random((E, N))
         self.ch_bad = np.where(self.ch_bad, u > q, u < s)
