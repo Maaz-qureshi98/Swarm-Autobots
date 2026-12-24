@@ -1,6 +1,4 @@
-# Swarm Autobots
-
-**Leader Prediction and Obstacle Response in Mobile Robot Formation Control**
+# Swarm Autobots: Pattern Formation Control for Robot Teams
 
 Four tracked robots form a triangle or a Y, respond to an obstacle and carry water during a coordinated patrol. We use the physical trials to document formation geometry. A separate simulation study asks when predicting the leader’s motion improves slot tracking and how obstacle response affects the team’s ability to finish in formation.
 
@@ -59,6 +57,6 @@ make test
 
 ## Manuscript and license
 
-Maaz Qureshi, Saleem Aslam and George Shaker. “Swarm Autobots: Leader Prediction and Obstacle Response in Mobile Robot Formation Control.” Manuscript prepared for IEEE Access.
+Maaz Qureshi, Saleem Aslam and George Shaker. “Swarm Autobots: Pattern Formation Control for Robot Teams.” Manuscript prepared for IEEE Access.
 
 Code is released under the [MIT License](LICENSE). Photographs and CAD renders are © the authors.

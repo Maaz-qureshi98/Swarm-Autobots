@@ -25,7 +25,7 @@
   title={\footnotesize (b) Held-out test (seed 2027)}]
 \addplot[fill=apf, draw=none] table[x=n, y=held]{data/e1test_apf_tuned.dat};\addlegendentry{APF tuned}
 \addplot[fill=fil, draw=none] table[x=n, y=held]{data/e1test_filter_tuned.dat};\addlegendentry{filter tuned}
-\addplot[fill=imp, draw=none] table[x=n, y=held]{data/e1test_filter_implemented.dat};\addlegendentry{filter as deployed}
+\addplot[fill=imp, draw=none] table[x=n, y=held]{data/e1test_filter_implemented.dat};\addlegendentry{default filter}
 \addplot[fill=old, draw=none] table[x=n, y=held]{data/e1test_apf_k006.dat};\addlegendentry{APF $k{=}0.06$}
 \end{axis}
 \end{tikzpicture}
