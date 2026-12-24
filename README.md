@@ -17,18 +17,20 @@ The upper panels show the four physical tasks. Spacing arrows mark targets. The 
 
 Maaz Qureshi conducted five trials per case with the original Autobots Swarm Algorithm (ASA). The followers replayed leader commands and stopped for close frontal obstacles. All 20 trials were reported complete with no inter-robot collisions.
 
+The GM25-370 drive motors supplied Hall encoder readings for estimating travel. For an A-to-B check, the experimenter used a scale on the marked floor grid to measure the displacement of the same chassis center between its starting and ending positions. Cases 3 and 4 each covered more than 3.05 m.
+
 A 50 cm reference grid was marked on 18 × 24 in chart sheets. The experimenter measured straight-line distances between chassis centers with a graduated scale. The values below are **manual measurements from trial 5** of each case. They describe sampled configurations. The original trial-level records are unavailable.
 
-| Case | Task | Target spacing (cm) | Trial 5 spacing (cm) | Absolute deviation (cm) |
-|---|---|---:|---:|---:|
-| 1 | Three followers form a triangle under a teleoperated leader | 30 | ≈30 | ≤5 |
-| 2 | Static Y with rotation and obstacle response | 30 / 60 | 31 / 58 | 1 / 2 |
-| 3 | Moving Y around a moving obstacle | 30 / 60 | 28 / 54–55 | 2 / 5–6 |
-| 4 | Loaded Y during patrol | 30 / 60 | 31 / 55 | 1 / 5 |
+| Case | Task | Target spacing (cm) | Trial 5 spacing (cm) | Absolute deviation (cm) | Spacing deviation (%) |
+|---|---|---:|---:|---:| ---: |
+| 1 | Three followers form a triangle under a teleoperated leader | 30 | ≈30 | ≤5 | ≤16.7 |
+| 2 | Static Y with rotation and obstacle response | 30 / 60 | 31 / 58 | 1 / 2 | 3.3 / 3.3 |
+| 3 | Moving Y around a moving obstacle | 30 / 60 | 28 / 54–55 | 2 / 5–6 | 6.7 / 8.3–10.0 |
+| 4 | Loaded Y during patrol | 30 / 60 | 31 / 55 | 1 / 5 | 3.3 / 8.3 |
 
 For the Y, the first distance runs from Alpha to Beta-1. The second runs from Beta-1 to a rear follower. In Case 1, Alpha was on a separate table and the triangle consisted of the three floor robots. Drift was checked separately from a marked reference position to the chassis center. Spacing alone cannot establish path drift or bearing error.
 
-![Physical formation geometry and manual spacing observations](sim/figs/fig_hw_geometry.png)
+Percentages use the target spacing as the denominator. The original summaries do not list paired encoder and grid distances for each segment.
 
 Each 20 × 20 cm T101 robot uses an ESP32, two encoder motors, a magnetometer, a forward ultrasonic sensor and two infrared sensors. In Case 4, **each robot carried 500 mL of water** (2 L across four robots). Flame detection activated its water pump through a relay. See the [hardware and measurement procedure](docs/hardware.md).
 

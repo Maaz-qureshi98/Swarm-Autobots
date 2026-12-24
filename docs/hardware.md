@@ -39,6 +39,8 @@ model were never fitted.
 
 ## Results
 
+The GM25-370 drive motors supplied Hall encoder readings for estimating travel. For an A-to-B check, the experimenter used a scale on the marked floor grid to measure the displacement of the same chassis center between its starting and ending positions. Cases 3 and 4 each covered more than 3.05 m.
+
 Only the original grid-localization firmware (ASA) ran on the robots, in four
 cases recorded on video: teleoperated triangle, static Y, dynamic Y around a
 moving obstacle, and dynamic Y with the pump payload approaching a candle
