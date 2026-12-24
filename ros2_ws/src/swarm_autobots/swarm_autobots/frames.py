@@ -1,4 +1,4 @@
-"""Binary ESP-NOW frames used on the robots (same fields as the ROS messages).
+"""Binary ESP-NOW frames for the geometric controller (same fields as the ROS messages).
 LeaderState: 20 bytes  <B H B f f f h h  (id, seq, formation, x, y, theta, v [mm/s], w [mrad/s])
 FollowerStatus: 4 bytes <B B H           (id, leader id, slot error [mm])"""
 import struct

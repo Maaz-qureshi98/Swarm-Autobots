@@ -67,10 +67,10 @@ class Cfg:
 # Formations (leader frame offsets, slot 0 = leader at origin)
 # --------------------------------------------------------------------------
 def formation(name, N, s=0.5):
-    """Formations from the hardware trials. Offsets (leader frame, x forward) are
-    centre-to-centre spacings: a 30 cm clearance between 20 cm chassis -> 0.5 m.
-      triangle: Beta-1 0.5 m behind Alpha; Beta-2/3 a further 0.5 m back, +-0.5 m lateral
-      Y:        Beta-1 0.5 m behind Alpha; Beta-2/3 a further 0.8 m back (60 cm clearance), +-0.5 m lateral
+    """Simulated center offsets in the leader frame (x forward), in meters.
+      triangle: Beta-1 0.5 m behind Alpha, Beta-2/3 a further 0.5 m back at +/-0.5 m lateral
+      Y: Beta-1 0.5 m behind Alpha, Beta-2/3 a further 0.8 m back at +/-0.5 m lateral
+    Physical ASA target spacings are specified separately in docs/hardware.md.
     Larger swarms extend the same pattern (used only for the scalability study)."""
     off = [(0.0, 0.0)]
     if name == "triangle":

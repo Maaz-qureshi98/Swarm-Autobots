@@ -1,3 +1,7 @@
+# Archived exploratory analysis
+
+These scripts and historical table numbers belong to an earlier draft. For the IEEE Access manuscript, use the [current protocols and analysis](../docs/reproduce.md). Simulation sensitivity settings do not establish a hardware calibration.
+
 # Reproduction package
 
 ```
@@ -41,25 +45,18 @@ BATCHES
                                   recovery.
   python3 summarize_recovery.py   aggregates results/ into recovery_summary.json
   python3 ../sim/e12_calib.py
-                                  the compass-bias and slip sweep compared with
-                                  the floor-grid checkpoints (manuscript
-                                  Table III). This is a sensitivity analysis:
-                                  no single setting reproduces both the spacing
-                                  and the slot checkpoints, the simulated and
-                                  measured statistics use different sampling
-                                  protocols, and bias and slip are not
-                                  separately identifiable from two values.
+                                  simulated sensitivity to compass bias and slip.
 
 VERIFICATION OF THIS REBUILD
 Rerunning matched_recovery.py and revision_runs.py from a clean clone, on a
-different machine and a different NumPy version, reproduced every published
+different machine and a different NumPy version, reproduced every archived
 value exactly: all ten Table VI rows, the low-error prediction gains
 (34.6% [31.5,36.7] at 0.25 deg and 25.0% [21.8,27.6] at 0.5 deg under 60%
 loss; 2.0% [-2.7,3.4] and 0.5% [-0.6,2.1] without loss), the conservative
 cos(beta) rows (95.5/92.0/91.0 contact-free, 72.0/57.0/40.5 held), the
 extended gain sweep, and the best-gain margins (+17.0/+25.0/+30.5 points,
 intervals [11.5,22.5], [17.0,33.0], [22.0,38.5]).
-e12_calib.py (manuscript Table III) was not rerun in this rebuild; it is
+e12_calib.py was not rerun in this rebuild; it is
 included unmodified and takes a few minutes.
 
 OUTPUTS

@@ -1,8 +1,6 @@
-# Hardware revision trials: compass bias, controlled packet loss, cycle time
+# Proposed follow-up tests
 
-Three measurements answer the remaining reviewer requests. All three use the trial firmware with
-small additions, the floor grid of the 2.4 × 2.4 m arena, and a laptop logging serial output.
-Total time is about one afternoon.
+These are optional future experiments. None contributed measurements to the four completed ASA cases. See [physical experiments](hardware.md) for the reported results. The arena and instrument settings below are proposed test conditions.
 
 | # | Measurement | Answers | Time |
 |---|---|---|---|
@@ -46,14 +44,7 @@ The script reports, per robot:
 * **ripple**: the heading-dependent hard- and soft-iron error;
 * **noise**.
 
-Across robots it reports the **between-robot bias spread**. That is the number to compare with the
-0.25–0.5° that the calibrated simulator needs. A bias common to all robots rotates the whole
-formation and does not distort it, so only the spread matters.
-
-Outcomes:
-
-* **Spread within about 0.2–0.7°.** The calibration is independently confirmed, and limitation (iii) becomes evidence.
-* **Spread much larger (for example 2°).** Report it honestly. The text then says that the grid results imply a smaller effective spread than the static measurement, for example because the heading-dependent ripple averages out on straight paths. Rerun `sim/e14_revision.py calib` with the measured value as a sensitivity check.
+Estimate the between-robot spread of heading bias and report the measurement conditions. Compare the result with the simulated sensitivity settings. Manual pairwise spacings cannot identify this parameter.
 
 ## B. Controlled packet loss on Case 3 (about 2 h)
 
@@ -126,7 +117,7 @@ At the end it prints the LaTeX macros for `main.tex`.
 
 ### What to expect (pre-registered in simulation)
 
-`sim/e15_revision2.py hwplan` simulates this exact trial: the calibrated model, Y with one obstacle,
+`sim/e15_revision2.py hwplan` simulates this exact trial: the low-error simulation setting, Y with one obstacle,
 p = 0.6, L = 4, and the first 2.5 m of leader travel. Paired over 200 missions:
 
 * **Controller-level RMSE:** 6.9 cm with ZOH vs 3.9 cm with prediction (median). The paired median reduction is 44%, and prediction is lower in 92% of missions.

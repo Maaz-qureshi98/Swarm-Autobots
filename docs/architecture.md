@@ -1,7 +1,6 @@
 # Architecture
 
-Every robot carries the same three layers. Robots interact only through ESP-NOW
-broadcast at the bottom layer.
+The diagram describes the geometric controller and its software interfaces. ROS 2 connects the simulator, planner and operator tools. The portable agent also has an embedded C++ implementation. The [four physical experiments](hardware.md) used the original ASA controller.
 
 ```
 +--------------------------------------------------------------------------+

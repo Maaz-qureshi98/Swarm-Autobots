@@ -18,7 +18,7 @@ struct Params {
   double lam = 0.25, r_safe_us = 0.10, r_safe_ir = 0.10, ir_bearing = M_PI / 3;  // 60 deg
   double pace_e0 = 0.25, pace_e1 = 0.50, pace_min = 0.2, status_timeout = 1.0;
   double lookahead = 0.5;
-  bool predict = true;   // false: zero-order hold on the last leader packet (hardware ZOH runs)
+  bool predict = true;   // false: zero-order hold on the last leader packet (ZOH baseline)
 };
 
 // Leader state frame (20 B on air, see frames.py)
@@ -26,7 +26,7 @@ struct LeaderState { uint8_t leader_id; uint16_t seq; uint8_t formation_id; doub
 struct Output { double v = 0, w = 0; int kind = 0;   // 0 none, 1 LeaderState, 2 status
                 LeaderState ls{}; int status_id = 0, status_leader = 0; double status_err = 0; };
 
-// centre-to-centre slots in the leader frame, hardware geometry
+// centre-to-centre slots in the leader frame, nominal geometric controller offsets, distinct from the ASA trials
 static const double FORM[2][4][2] = {
   {{0.0, 0.0}, {-0.5, 0.0}, {-1.0, -0.5}, {-1.0, 0.5}},   // triangle
   {{0.0, 0.0}, {-0.5, 0.0}, {-1.3, -0.5}, {-1.3, 0.5}}};  // Y

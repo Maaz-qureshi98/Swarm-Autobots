@@ -1,9 +1,9 @@
 """Revision experiments (E14). Results -> results/e14_<part>.json
   calib  : prediction and stronger predictor baselines (constant velocity, constant
-           acceleration) under the nominal, hardware-calibrated, and ideal localization models
+           acceleration) under the nominal, low-error sensitivity, and ideal localization models
   safety : contact duration, and a range-based potential-field baseline, 0.142 m footprint
   elect  : time with two coexisting leaders and contacts during it, 0.142 m footprint
-  table1cal: calibrated-model column of Table I
+  table1cal: low-error scenario in an earlier comparison
 Usage: python3 e14_revision.py calib [model ...] | table1cal | safety | elect"""
 import json, sys
 import numpy as np
@@ -44,7 +44,7 @@ if part == "calib":
                     print(mname, form, p, m, f"gt {np.median(o['rmse_gt']):.4f} est {np.median(o['rmse_est']):.4f} "
                           f"succ {o['success'].mean():.2f}", flush=True)
 elif part == "table1cal":
-    # calibrated-model column of Table I (0.142 m disc, p = 0.6)
+    # low-error scenario in an earlier comparison (0.142 m disc, p = 0.6)
     core.Cfg.R = 0.142
     C = type("C", (Cfg,), dict(compass_bias_std=0.25 * DEG, slip_v=(0.98, 1.0)))
     for form in ["triangle", "Y"]:

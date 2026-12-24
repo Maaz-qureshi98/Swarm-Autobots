@@ -1,10 +1,10 @@
 """Second-round revision experiments (E15). Results -> results/e15_<part>.json
-  calcurve : loss sweep under the hardware-calibrated model (Fig. 4b)
+  calcurve : loss sweep under the low-error sensitivity model (Fig. 4b)
   burst    : constant-twist vs constant-acceleration predictor at burst lengths 1, 4, 12
   locsweep : prediction gain versus localization quality (compass bias std 0-4 deg, slip <= 2%,
              plus an ideal model), ZOH vs prediction at p = 0 and 0.6 (Fig. 4c, d)
   hwplan   : pre-registration of the hardware loss-injection trial (Case 3 scale: first 2.5 m of
-             leader travel, p = 0.6, L = 4, ZOH vs prediction, calibrated model); per-run metrics and
+             leader travel, p = 0.6, L = 4, ZOH vs prediction, low-error model); per-run metrics and
              the chance that 3 runs per mode separate the two
 Usage: python3 e15_revision2.py calcurve|burst|locsweep [bias ...]|hwplan"""
 import json, sys

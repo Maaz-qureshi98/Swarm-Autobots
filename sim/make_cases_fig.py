@@ -1,7 +1,8 @@
 """Four-case figure -> figs/fig_cases.{pdf,png} and ../access_revision/figs/fig_cases.pdf
 Row 1: labelled frames of the hardware runs (ASA controller, the only controller run on the robots).
-Row 2: swarm-layer simulation of the same pattern. Spacing labels from the video captions are omitted;
-measured Case 2 geometry is in ../access_revision/video_measure/.
+Row 2: swarm-layer simulation of the same pattern. Row-1 arrows give the prescribed centre spacing
+laid out on the floor grid (30 cm triangle; Y with 30 cm front and 60 cm rear arms) and, in Case 4,
+the flame detection-to-approach range (80 cm to 8 cm).
 Style follows make_figs.py / make_robot_fig.py (serif, robot colours, plain labels with leader lines)."""
 import numpy as np
 import matplotlib
@@ -23,7 +24,7 @@ plt.rcParams.update({
 ROB = ["#1b1b1b", "#2F6690", "#E39B2D", "#6A994E"]
 RED = "#B23A48"; GREY = "#4d4d4d"
 D = "figs_hw/"
-LBOX = dict(boxstyle="square,pad=0.15", fc="white", ec="none")
+LBOX = dict(boxstyle="round,pad=0.18,rounding_size=0.15", fc="white", ec="0.35", lw=0.4, alpha=0.95)
 
 
 def load(f, crop):
@@ -35,17 +36,21 @@ def load(f, crop):
 
 def label(ax, P, x, y, txt, dx, dy, col="black"):
     px, py = P(x, y); tx, ty = P(x + dx, y + dy)
-    ax.annotate(txt, (px, py), (tx, ty), ha="center", va="center", fontsize=8.8, color="black",
-                arrowprops=dict(arrowstyle="-", lw=0.5, color="k", shrinkA=1, shrinkB=0), zorder=5)
+    ax.annotate(txt, (px, py), (tx, ty), ha="center", va="center", fontsize=7.6, color="black", bbox=LBOX,
+                arrowprops=dict(arrowstyle="-", lw=0.6, color="k", shrinkA=0, shrinkB=0), zorder=7)
     ax.plot(px, py, "o", ms=2.4, mfc="white", mec="k", mew=0.6, zorder=6)   # same marker as Fig. 2
 
 
-def dim(ax, P, a, b, txt, o=(0, 0)):
+def dim(ax, P, a, b, txt, side=1, dist=45, t=0.5):
+    """Double arrow a<->b; boxed label beside the line (perpendicular offset, original-image units)."""
     pa, pb = P(*a), P(*b)
-    ax.annotate("", pa, pb, arrowprops=dict(arrowstyle="<|-|>,head_length=0.25,head_width=0.12", lw=0.5,
+    ax.annotate("", pa, pb, arrowprops=dict(arrowstyle="<|-|>,head_length=0.3,head_width=0.14", lw=0.7,
                                             color="black", shrinkA=0, shrinkB=0), zorder=4)
-    m = ((pa[0] + pb[0]) / 2 + o[0], (pa[1] + pb[1]) / 2 + o[1])
-    ax.text(*m, txt, fontsize=8.8, color="black", ha="center", va="center", zorder=6)
+    a, b = np.array(a, float), np.array(b, float); d = b - a
+    n = np.array([-d[1], d[0]]) / np.hypot(*d) * side
+    m = P(*(a + t * d + n * dist))
+    ax.text(*m, txt, fontsize=7.6, color="black", ha="center", va="center", zorder=8,
+            bbox=dict(boxstyle="round,pad=0.18,rounding_size=0.15", fc="#fff6cc", ec="0.35", lw=0.4))
 
 
 def frame(ax):
@@ -64,23 +69,31 @@ titles = ["(a) Case 1: teleoperated triangle", "(b) Case 2: static Y", "(c) Case
 H = []
 ax = fig.add_subplot(gs[0, 0]); im, P = load("hw_case1_v2.jpg", (30, 60, 960, 645)); ax.imshow(im)
 label(ax, P, 820, 150, "Alpha (on table)", -400, -40, ROB[0])
-label(ax, P, 140, 280, "Beta", 0, -80, GREY); label(ax, P, 460, 265, "Beta", 40, -80, GREY)
+label(ax, P, 140, 280, "Beta", -40, -130, GREY); label(ax, P, 460, 265, "Beta", 40, -80, GREY)
 label(ax, P, 250, 520, "Beta", -135, 35, GREY)
+dim(ax, P, (140, 280), (460, 265), "30 cm", side=-1, dist=62)
+dim(ax, P, (140, 280), (250, 520), "30 cm", side=-1, dist=115, t=0.4)
+dim(ax, P, (460, 265), (250, 520), "30 cm", side=-1, dist=85)
 H.append(ax)
 ax = fig.add_subplot(gs[0, 1]); im, P = load("hw_case2_v2.jpg", (20, 40, 960, 645)); ax.imshow(im)
 label(ax, P, 390, 145, "Alpha", 191, -14, ROB[0]); label(ax, P, 450, 300, "Beta-1", 200, -20, ROB[1])
 label(ax, P, 160, 520, "Beta", 183, 85, GREY); label(ax, P, 790, 500, "Beta", 80, -120, GREY)
+dim(ax, P, (390, 145), (450, 300), "30 cm", side=1, dist=105)
+dim(ax, P, (450, 300), (160, 520), "60 cm", side=1, dist=88, t=0.62)
+dim(ax, P, (450, 300), (790, 500), "60 cm", side=1, dist=85)
 H.append(ax)
 ax = fig.add_subplot(gs[0, 2]); im, P = load("hw_case3_v2.jpg", (20, 40, 960, 645)); ax.imshow(im)
 label(ax, P, 320, 220, "Alpha", 60, -140, ROB[0]); label(ax, P, 660, 280, "Beta-1", -130, 165, ROB[1])
 label(ax, P, 860, 190, "Beta", 0, -120, GREY); label(ax, P, 790, 500, "Beta", -190, 70, GREY)
 label(ax, P, 140, 250, "obstacle", 10, 200, "black")
+dim(ax, P, (320, 220), (660, 280), "30 cm", side=-1, dist=75)
 H.append(ax)
 ax = fig.add_subplot(gs[0, 3]); im, P = load("hw_case4_v2.jpg", (110, 10, 1000, 566)); ax.imshow(im)
 label(ax, P, 500, 255, "Alpha", -206, -58, ROB[0])
 label(ax, P, 565, 135, "Beta", -172, -9, GREY); label(ax, P, 660, 215, "Beta", 20, 110, GREY)
 label(ax, P, 865, 215, "Beta", 0, 110, GREY)
 label(ax, P, 255, 400, "flame", -60, 100, "black")
+dim(ax, P, (500, 255), (255, 400), "8–80 cm", side=-1, dist=95)
 H.append(ax)
 for a, t in zip(H, titles):
     frame(a); a.set_title(t)
@@ -102,7 +115,7 @@ def snapshot(ax, form, seed, n_unknown, when, label_txt):
     off = formation(form, 4)
     c, s = np.cos(th[k, 0]), np.sin(th[k, 0])
     cen = pos[k].mean(0)
-    ax.set_xlim(cen[0] - 1.5, cen[0] + 1.5); ax.set_ylim(cen[1] - 0.9, cen[1] + 0.9); ax.set_aspect("equal")
+    ax.set_xlim(cen[0] - 1.75, cen[0] + 1.75); ax.set_ylim(cen[1] - 0.9, cen[1] + 1.2); ax.set_aspect("equal")
     ax.set_facecolor("#f4f4f4")
     for (ox, oy, r) in sim.obs_list[e]:
         unk = (ox, oy, r) in sim.unknown_list[e]
@@ -117,9 +130,10 @@ def snapshot(ax, form, seed, n_unknown, when, label_txt):
         if i > 0:
             sl = pos[k, 0] + np.array([c * off[i, 0] - s * off[i, 1], s * off[i, 0] + c * off[i, 1]])
             ax.add_patch(Rectangle(sl - 0.1, 0.2, 0.2, fill=False, ec=ROB[i], lw=0.5, ls=(0, (1.5, 1.2)), zorder=3))
-    ax.plot([cen[0] - 1.4, cen[0] - 0.9], [cen[1] - 0.8] * 2, "k-", lw=0.8)
-    ax.text(cen[0] - 1.15, cen[1] - 0.76, "0.5 m", ha="center", va="bottom", fontsize=8.8)
-    ax.text(cen[0] + 1.45, cen[1] + 0.84, f"{label_txt}, $t$ = {t[k]:.1f} s", ha="right", va="top", fontsize=8.8, zorder=7,
+    ax.add_patch(Rectangle((cen[0] - 1.72, cen[1] - 0.88), 0.74, 0.36, fc="white", ec="0.35", lw=0.4, alpha=0.95, zorder=8))
+    ax.plot([cen[0] - 1.6, cen[0] - 1.1], [cen[1] - 0.8] * 2, "k-", lw=0.8, zorder=9)
+    ax.text(cen[0] - 1.35, cen[1] - 0.76, "0.5 m", ha="center", va="bottom", fontsize=8.8, zorder=9)
+    ax.text(cen[0] + 1.7, cen[1] + 1.15, f"{label_txt}, $t$ = {t[k]:.1f} s", ha="right", va="top", fontsize=8.8, zorder=7,
             bbox=dict(boxstyle="square,pad=0.12", fc="white", ec="none", alpha=0.85))
     frame(ax)
 

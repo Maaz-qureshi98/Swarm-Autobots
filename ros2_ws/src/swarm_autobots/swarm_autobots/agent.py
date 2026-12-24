@@ -7,7 +7,7 @@ One SwarmAgent instance = one robot. Every robot runs identical code; the role
 import math
 
 FORMATIONS = {
-    # centre-to-centre slots in the leader frame (x forward), hardware geometry
+    # centre-to-centre slots in the leader frame (x forward), nominal geometric controller offsets, distinct from the ASA trials
     "triangle": [(0.0, 0.0), (-0.5, 0.0), (-1.0, -0.5), (-1.0, 0.5)],
     "Y":        [(0.0, 0.0), (-0.5, 0.0), (-1.3, -0.5), (-1.3, 0.5)],
 }

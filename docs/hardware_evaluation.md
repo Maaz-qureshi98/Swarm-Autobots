@@ -1,62 +1,19 @@
-# Hardware evaluation protocol (ground truth on the real robots)
+# Manual formation measurements
 
-This is the protocol for continuous ground-truth tracking of hardware runs with an overhead
-camera, extending the floor-grid measurements reported so far. It needs one overhead camera (a phone is enough), printed ArUco markers, and the
-scripts in `tools/` and `firmware/espnow_loss_test/`.
+The [physical experiments](hardware.md) used the original ASA controller. Maaz Qureshi conducted five trials per case. The reported spacing observations come from the final trial of each case. The earlier trials contribute to the reported completion and inter-robot collision counts.
 
-## 1. Setup
+## Procedure
 
-1. Generate and print ArUco markers (`DICT_4X4_50`) at true size: ids 40-43 for the floor (12 cm), ids 0-3 for
-   the robots (10 cm), e.g. `python3 -c "import cv2; cv2.imwrite('m0.png', cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50), 0, 600))"`
-2. Tape markers 40, 41, 42, 43 flat at the four arena corners, in that order, counter-clockwise
-   from (0, 0). Measure their centres (for the 8 x 8 ft arena: (0,0), (2.44,0),
-   (2.44,2.44), (0,2.44)).
-3. Fix one marker flat on top of each robot, centred, with the marker's x-axis pointing
-   forward (Alpha = 0, Beta-1 = 1, Beta-2 = 2, Beta-3 = 3). Measure the marker height above
-   the floor.
-4. Mount the camera as high as possible above the arena centre, so all six markers are in
-   view. Record at 30 fps or more, 1080p.
+1. Cover the flat floor with 18 × 24 in (45.72 × 60.96 cm) chart sheets. Mark a separate grid at 50 cm intervals in both directions.
+2. Mark the initial centers, prescribed offsets and reference paths with a millimeter-graduated scale. Use the geometric center of each tracked chassis as the reference point.
+3. At each sampled configuration, measure the straight-line distance between the two centers. In Case 1, use the three Beta robots on the floor. In the Y, use Alpha to Beta-1 for the front and Beta-1 to each rear follower for the branches.
+4. Compute the absolute spacing deviation as `abs(measured spacing - target spacing)`. For example, the static front measurement of 31 cm gives a 1 cm deviation from 30 cm. The 58 cm rear reading gives a 2 cm deviation from 60 cm.
+5. For drift at a reference position, measure the straight-line displacement between the prescribed marker and the observed chassis center.
 
-The tracker is checked by `python3 tools/test_aruco_synthetic.py` (tilted camera, rendered
-markers): mean position error 0.5 mm, maximum 1.4 mm, heading error under 1.4 degrees.
+## Interpretation
 
-## 2. Trials
+A common translation preserves every inter-robot distance. A robot can also occupy the wrong bearing at the correct distance. Manual spacing, displacement from a floor marker and the simulated leader-relative slot error therefore describe distinct quantities.
 
-Run at least 10 trials per condition (gives a useful confidence interval):
+The [reported measurements](hardware.md#results) are descriptive. Scale graduations do not establish measurement uncertainty. The available summaries do not provide continuous trajectories, a numerical series of marker displacements or run-to-run uncertainty estimates. The demonstration illustrates the tasks. All reported physical spacings were measured on the floor.
 
-| Condition | Firmware | Notes |
-|---|---|---|
-| Triangle (teleoperated) | ASA, swarm layer | operator gestures over Alpha's rangers |
-| Static Y | ASA, swarm layer | 60 s hold |
-| Dynamic Y + board obstacle | ASA, swarm layer | same board, same placement |
-| Leader failure | swarm layer | switch Alpha off at about 10 s |
-| Pattern switch | swarm layer | triangle to Y command mid-run |
-
-Start every robot at its grid slot. Log each robot's dead-reckoned pose over serial if
-possible (for drift).
-
-## 3. Processing
-
-```bash
-python3 tools/aruco_tracker.py trial.mp4 --corners 0,0 2.44,0 2.44,2.44 0,2.44 \
-        --camera-height 2.5 --marker-height 0.18 --out trial.csv
-python3 tools/eval_hardware.py trial.csv --formation Y
-```
-
-`eval_hardware.py` reports per-follower and overall ground-truth slot RMSE (same definition
-as the simulation study), maximum slot error, and minimum centre separation.
-
-## 4. Radio channel
-
-Flash `firmware/espnow_loss_test/espnow_loss_test.ino` to two robots (one sender, one
-receiver), log the receiver for 10 minutes at several distances and with robots moving, and
-run `python3 firmware/espnow_loss_test/analyze_loss.py log.csv`. This gives the measured loss
-rate p and burst length L that the simulator uses (the analyzer recovers p = 0.30, L = 4.06
-from a synthetic channel with p = 0.3, L = 4).
-
-## 5. What to report
-
-- Table: per condition, trials, success, ground-truth slot RMSE (median, IQR), collisions,
-  for ASA and the swarm layer.
-- Leader failure: time from switch-off to all survivors following the new leader.
-- Measured p and L, and the simulator rerun at those values.
+The [proposed follow-up tests](hardware_revision_protocol.md) are separate from the completed experiments.

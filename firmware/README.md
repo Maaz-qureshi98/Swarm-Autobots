@@ -75,9 +75,9 @@ if (o.kind == 2) broadcastStatus(o.status_id, o.status_leader, o.status_err);
 ```
 
 **ZOH mode.** `Params::predict = false` (or `agent.setPredict(false)`) makes followers hold the last
-leader packet instead of predicting it, for the hardware ZOH vs prediction comparison.
+leader packet instead of predicting it, for a proposed future hardware comparison.
 
-## Hardware revision trials (`swarm_agent/HwExperiment.h`, `compass_cal/`)
+## Proposed hardware tests (`swarm_agent/HwExperiment.h`, `compass_cal/`)
 
 `hw::GeDropper` injects Gilbert-Elliott loss (loss rate p, mean burst L) on received leader frames,
 `hw::CycleStats` times the control cycle with `micros()`, and `hw::logLine` writes one CSV line per
@@ -93,9 +93,8 @@ cd firmware/test && g++ -O2 -std=c++17 -I../swarm_agent test_ge_dropper.cpp -o t
 ## ESP-NOW loss test (`espnow_loss_test/`)
 
 Sender/receiver sketch and analyzer that measure the broadcast loss rate and burst length on
-the real robots. See `docs/hardware_evaluation.md`. Not yet run on the robots.
+a test link. These tools were not used in the four ASA cases.
 
 ## Trial firmware
 
-The Arduino sketches used in the hardware trials are to be added to
-`firmware/esp32_swarm/`.
+The original ASA sketches are not included. The [hardware notes](../docs/hardware.md) describe the four experimental cases and the separate manual measurements.

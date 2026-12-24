@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: pip install -r requirements.txt opencv-python-headless
+        run: pip install -r requirements.txt
       - name: Agent and ROS-graph tests (no ROS needed)
         run: make test
       - name: Statistics reproduce the stored results
@@ -24,8 +24,8 @@ jobs:
           cd firmware/test
           g++ -O2 -std=c++17 -Wall -Wextra -Werror -I../swarm_agent test_equivalence.cpp -o test_equivalence
           ./test_equivalence trace.txt
-      - name: Ground-truth tracker self-test
-        run: python3 tools/test_aruco_synthetic.py
+      - name: IEEE Access mission checks
+        run: python3 check.py .
 
   ros2-jazzy:
     runs-on: ubuntu-24.04

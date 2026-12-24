@@ -2,7 +2,7 @@
 
 (a) Triangle of the three Beta robots, 30 cm centre spacing; Alpha teleoperated from a table.
 (b) Y pattern: Alpha-Beta-1 30 cm, Beta-1 to each rear follower 60 cm.
-(c) Nominal vs grid-measured spacing per case, from the authors' measurement log.
+(c) Nominal vs grid-measured spacing per case, manual readings from trial 5.
 
 Robot footprints (20 x 20 cm T101 chassis) and labelled distances are to scale.
 The angle between the rear arms of the Y is illustrative.
