@@ -1,5 +1,10 @@
 # Swarm Autobots: Pattern Formation Control for Robot Teams
 
+[Additional simulation studies and reproduction instructions](access_revision/EXTENSION.md) · [Results by seed](access_revision/extension-results.txt)
+
+Across three new seeds, both prediction ratios ranked all six operating conditions correctly. In a separate 240-mission comparison, the potential field met the combined mission criterion 192 times with recovery and 34 times without recovery. Both variants remained contact-free in 231 missions, counting all missions regardless of arrival.
+
+
 Four tracked robots form a triangle or a Y, respond to an obstacle and carry water during a coordinated patrol. We use the physical trials to document formation geometry. A separate simulation study asks when predicting the leader’s motion improves slot tracking and how obstacle response affects the team’s ability to finish in formation.
 
 [Hardware demonstration](https://youtu.be/-lVYkj_FrYI) · [65-second research overview](media/formation-control.mp4) · [Experiment notes](docs/hardware.md) · [Reproduce the results](docs/reproduce.md)

@@ -18,6 +18,8 @@ jobs:
         run: make test
       - name: Statistics reproduce the stored results
         run: cd sim && python stats_tests.py
+      - name: Reproduce transfer and recovery analyses
+        run: python3 access_revision/evaluate_extension.py | diff - access_revision/extension-results.txt
       - name: C++ agent matches the Python agent
         run: |
           python3 firmware/test/make_trace.py
