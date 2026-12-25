@@ -1,0 +1,6 @@
+3 full reduced age/bias MAE 6.4776 6.1935 4.9366
+5 full reduced age/bias MAE 4.5105 5.9624 4.7118
+7 full reduced age/bias MAE 4.4517 4.8781 5.7629
+valid channels 41 0.8586493189845653
+success [19.66666667 26.00208333]
+free [0.83333333 4.16666667]

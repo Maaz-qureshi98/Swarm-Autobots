@@ -20,3 +20,14 @@ To simulate again, use a fresh copy with empty results/transfer and results/robu
 For each of three seeds both ratios correctly ordered all six prediction conditions. Across 18 seed-condition results, mean absolute forecast errors in percentage points were 4.51 (full), 5.96 (reduced) and 12.71 (constant). An exploratory sensitivity check with three neighbors reversed the first two methods (6.48 vs 6.19), while seven gave 4.45 vs 4.88. These comparisons use baseline trajectories from the target conditions. They do not establish universal calibration.
 
 Of 240 missions per method, APF with recovery held formation at the endpoint under the composite criterion in 192, APF without recovery in 34, and the filter with recovery in 129. Both APF versions had 231 contact-free missions. The experiment cannot separate individual recovery actions or establish physical safety.
+
+## Reference geometry and robustness
+
+Run from access_revision with Python and NumPy. The first command replays 36 CT jobs, each with 40 missions. The second reads existing records only.
+
+    python3 reference_check.py
+    python3 sensitivity.py
+
+Compare with reference-results.txt and sensitivity-results.txt. The replay checks archived mission RMSE and compares ideal continuous-arc and held references on exactly the same CT trajectories. Samples include live followers on active missions after 3 s with packet age in (0,1] s. The possible column counts samples where separation exceeds twice the observed arc error. This is an upper limit on coverage for a valid bound around that arc. It uses hidden simulation truth and cannot be used as an online trigger. RMS values pool samples, so longer runs contribute more. The moving_refs column counts separations above 1e-9 m.
+
+The extra controls omit the infeasible channel cell, forecast gains from mean packet age divided by bias spread in radians, and draw common paired mission indices across all six E1b conditions. All analyses here are retrospective. The bootstrap conditions on the selected settings.
